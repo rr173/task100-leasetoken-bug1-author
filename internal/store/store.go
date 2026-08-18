@@ -278,7 +278,7 @@ func (s *Store) CountLeasesByStatus(tx *sql.Tx) (active, released, expired int, 
 func (s *Store) CountHolders(tx *sql.Tx, now int64) (int, error) {
 	var c int
 	err := tx.QueryRow(
-		`SELECT COUNT(DISTINCT holder) FROM leases WHERE status=?`, model.StatusActive,
+		`SELECT COUNT(DISTINCT holder) FROM leases WHERE status=? AND expires_at>?`, model.StatusActive, now,
 	).Scan(&c)
 	return c, err
 }
